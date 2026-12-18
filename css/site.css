@@ -393,3 +393,14 @@ legend,.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
   .pg-btns .btn{width:100%}
 }
 .hero>.in{width:100%}
+
+/* 후기: 휴대폰에서 옆으로 넘기기 */
+.rv-swipe{display:none}
+@media (max-width:768px){
+  .rv-swipe{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;color:var(--sub)}
+  .rv-swipe span::after{content:" →"}
+  .rv-swipe b{font-weight:800;color:var(--teal-d)}
+  .rv-list{display:flex;grid-template-columns:none;gap:12px;margin:10px calc(-1 * var(--side)) 0;padding:0 var(--side) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rv-list::-webkit-scrollbar{display:none}
+  .rc{flex:0 0 86%;scroll-snap-align:start}
+}

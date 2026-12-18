@@ -178,12 +178,23 @@
   var btns = document.querySelectorAll('.rv-filter button');
   var cards = list.querySelectorAll('.rc');
   var f = 'all', open = false;
+  var mq = window.matchMedia('(max-width:768px)');
+  var pos = document.getElementById('rv-pos');
+  function shown() { return [].filter.call(cards, function (c) { return !c.hidden; }); }
+  function count() {
+    if (!pos) return;
+    var v = shown(); if (!v.length) { pos.textContent = ''; return; }
+    var i = Math.round(list.scrollLeft / (v[0].offsetWidth + 12));
+    pos.textContent = Math.min(i + 1, v.length) + ' / ' + v.length;
+  }
   function draw() {
+    var mobile = mq.matches;
     cards.forEach(function (c) {
       var ok = f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1;
-      c.hidden = !ok || (f === 'all' && !open && c.classList.contains('is-extra'));
+      c.hidden = !ok || (!mobile && f === 'all' && !open && c.classList.contains('is-extra'));
     });
-    more.hidden = f !== 'all';
+    list.scrollLeft = 0; count();
+    more.hidden = mobile || f !== 'all';
     more.textContent = open ? '핵심 후기만 보기' : '후기 10건 전체 보기';
     more.setAttribute('aria-expanded', String(open));
   }
@@ -198,5 +209,7 @@
     open = !open; draw();
     if (!open) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  list.addEventListener('scroll', function () { window.requestAnimationFrame(count); }, { passive: true });
+  if (mq.addEventListener) mq.addEventListener('change', draw); else mq.addListener(draw);
   draw();
 })();
