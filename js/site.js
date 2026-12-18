@@ -199,13 +199,12 @@
   if (ins && c.insurance) { ins.querySelector('[data-cfg-text="insurance"]').textContent = String(c.insurance); ins.hidden = false; }
 })();
 
-/* 후기: 상황별 보기 + 10건 전체 보기 */
+/* 후기: 상황별 보기(10건 모두 표시) */
 (function () {
   var list = document.getElementById('rv-list'); if (!list) return;
-  var more = document.getElementById('rv-more');
   var btns = document.querySelectorAll('.rv-filter button');
   var cards = list.querySelectorAll('.rc');
-  var f = 'all', open = false;
+  var f = 'all';
   var mq = window.matchMedia('(max-width:768px)');
   var pos = document.getElementById('rv-pos');
   function shown() { return [].filter.call(cards, function (c) { return !c.hidden; }); }
@@ -216,15 +215,10 @@
     pos.textContent = Math.min(i + 1, v.length) + ' / ' + v.length;
   }
   function draw() {
-    var mobile = mq.matches;
     cards.forEach(function (c) {
-      var ok = f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1;
-      c.hidden = !ok || (!mobile && f === 'all' && !open && c.classList.contains('is-extra'));
+      c.hidden = !(f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1);
     });
     list.scrollLeft = 0; count();
-    more.hidden = mobile || f !== 'all';
-    more.textContent = open ? '핵심 후기만 보기' : '후기 10건 전체 보기';
-    more.setAttribute('aria-expanded', String(open));
   }
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -232,10 +226,6 @@
       btns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
       draw();
     });
-  });
-  more.addEventListener('click', function () {
-    open = !open; draw();
-    if (!open) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   list.addEventListener('scroll', function () { window.requestAnimationFrame(count); }, { passive: true });
   if (mq.addEventListener) mq.addEventListener('change', draw); else mq.addListener(draw);
