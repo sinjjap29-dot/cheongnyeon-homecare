@@ -280,3 +280,76 @@ legend,.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   [data-reveal]{opacity:1;transform:none}
 }
+
+/* 첫 화면 슬로건 */
+.hero h1{font-size:clamp(30px,5vw,58px)}
+.hero-lead{margin-top:14px;font-size:clamp(17px,2vw,22px);font-weight:600;color:#fff;animation:rise .8s .4s both}
+.hero-lead b{color:#7FE3EA}
+
+/* 하청 업체 vs 청년부부홈케어 */
+.cmp{margin-top:32px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(13,137,147,.07)}
+.cmp-row{display:grid;grid-template-columns:150px 1fr 1fr;border-top:1px solid var(--line)}
+.cmp-row:first-child{border-top:0}
+.cmp-row>span{padding:18px 20px;display:flex;align-items:center;gap:10px;line-height:1.5}
+.cmp-k{font-weight:800;color:var(--ink);background:var(--off)}
+.cmp-o{color:var(--sub)}
+.cmp-y{background:rgba(13,137,147,.06);color:var(--ink)}
+.cmp-y b{color:var(--teal-d)}
+.cmp-row i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.cmp-o i{background:#ECEFEE;color:#8A9493}
+.cmp-y i{background:var(--teal);color:#fff}
+.cmp-head>span{font-size:14px;font-weight:800;padding-top:14px;padding-bottom:14px}
+.cmp-head .cmp-o{background:#F1F3F2;color:var(--sub)}
+.cmp-head .cmp-y{background:var(--teal);color:#fff}
+.cmp-note{margin-top:10px;font-size:13px;color:var(--sub)}
+.sub-h{margin-top:48px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.promise{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px;padding:0}
+.promise li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:6px}
+.promise li[hidden]{display:none}
+.promise b{font-size:16px;line-height:1.4}
+.promise small{font-size:13.5px;color:var(--sub);line-height:1.5}
+.pm-ic{width:40px;height:40px;border-radius:12px;background:rgba(13,137,147,.1);display:grid;place-items:center;margin-bottom:4px}
+.pm-ic svg{width:22px;height:22px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 가격 안내 + 솔직한 한계 고지 */
+.price-box,.honest{margin-top:16px;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.6}
+.price-box{background:#fff;border:1px solid var(--line)}
+.pb-h,.hn-h{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.pb-h{color:var(--teal-d)}
+.honest{background:#FFF8EC;border:1px solid #F1DFBE;color:#4D4230}
+.hn-h{color:#8A5A12}
+.hn-h svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* 실제 고객 후기 */
+.rv-top{display:flex;align-items:center;gap:22px;margin-top:20px}
+.rv-top .lead{margin-top:0}
+.rv-badge{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:var(--teal);color:#fff}
+.rv-badge b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.rv-badge span{font-size:13px;line-height:1.35;font-weight:600}
+.rv-filter{display:flex;gap:8px;margin-top:26px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.rv-filter::-webkit-scrollbar{display:none}
+.rv-filter button{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.rv-filter button.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rv-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px;scroll-margin-top:calc(var(--gnb) + 20px)}
+.rc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:8px}
+.rc[hidden]{display:none}
+.rc-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:rgba(13,137,147,.1);color:var(--teal-d);font-size:12.5px;font-weight:800}
+.rc h3{font-size:17px;line-height:1.45;font-weight:800;letter-spacing:-.02em}
+.rc-body{font-size:14.5px;line-height:1.65;color:#3B4645;flex:1}
+.rc-by{font-size:12.5px;color:var(--sub);padding-top:10px;border-top:1px dashed var(--line)}
+.rv-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.rv-btns [hidden]{display:none}
+
+@media (max-width:768px){
+  .cmp-row{grid-template-columns:1fr 1fr}
+  .cmp-k{grid-column:1/-1;padding:10px 14px!important;font-size:14px}
+  .cmp-head .cmp-k{display:none}
+  .cmp-row>span{padding:14px;font-size:14px;align-items:flex-start}
+  .promise{grid-template-columns:1fr 1fr;gap:10px}
+  .promise li{padding:16px 14px}
+  .promise b{font-size:15px}
+  .rv-top{flex-direction:column;align-items:flex-start;gap:12px}
+  .rv-list{grid-template-columns:1fr}
+  .rv-btns .btn{width:100%}
+}
+.cmp-t{flex:1;min-width:0}

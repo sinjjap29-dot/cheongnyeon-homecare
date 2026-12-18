@@ -161,3 +161,42 @@
     a.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent('[청년부부홈케어 견적 문의]\n서비스: \n지역: \n평수·품목: \n사진 첨부해서 보내 드릴게요.');
   });
 })();
+
+/* 설정 파일(js/config.js) 값 반영: A/S 기간·배상책임보험 */
+(function () {
+  var c = window.HC_CONFIG || {};
+  var as = document.querySelector('[data-cfg-text="as"]');
+  if (as && typeof c.asDays === 'number' && c.asDays > 0) as.textContent = '작업 후 ' + c.asDays + '일 안에 다시 봐 드립니다.';
+  var ins = document.querySelector('[data-cfg="insurance"]');
+  if (ins && c.insurance) { ins.querySelector('[data-cfg-text="insurance"]').textContent = String(c.insurance); ins.hidden = false; }
+})();
+
+/* 후기: 상황별 보기 + 10건 전체 보기 */
+(function () {
+  var list = document.getElementById('rv-list'); if (!list) return;
+  var more = document.getElementById('rv-more');
+  var btns = document.querySelectorAll('.rv-filter button');
+  var cards = list.querySelectorAll('.rc');
+  var f = 'all', open = false;
+  function draw() {
+    cards.forEach(function (c) {
+      var ok = f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1;
+      c.hidden = !ok || (f === 'all' && !open && c.classList.contains('is-extra'));
+    });
+    more.hidden = f !== 'all';
+    more.textContent = open ? '핵심 후기만 보기' : '후기 10건 전체 보기';
+    more.setAttribute('aria-expanded', String(open));
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      f = b.dataset.f;
+      btns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      draw();
+    });
+  });
+  more.addEventListener('click', function () {
+    open = !open; draw();
+    if (!open) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  draw();
+})();
