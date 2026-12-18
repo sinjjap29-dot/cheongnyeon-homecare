@@ -166,8 +166,14 @@
       service: s.service + (s.nhs ? ' + 새집증후군 케어(' + s.nhs + ')' : ''), region: s.region, size: s.size, kids: val('kids'), pets: val('pets'),
       privacyConsent: rv.elements.privacy.checked, marketingConsent: rv.elements.marketing.checked,
     }).then(function () {
+      // 예약 내용을 문자로 보냄: 휴대폰 문자 앱이 받는 번호·내용이 채워진 채로 열린다(손님이 전송만 누르면 됨)
+      var to = (window.HC_CONFIG && window.HC_CONFIG.reserveSmsTo) || PHONE;
+      var body = '[청년부부홈케어 상담 예약]\n이름: ' + rv.elements.name.value + '\n전화: ' + rv.elements.phone.value +
+        '\n희망일: ' + (rv.elements.wishDate.value || '미정') + '\n서비스: ' + s.service + (s.nhs ? ' + 새집증후군 케어(' + s.nhs + ')' : '') +
+        (s.region ? '\n지역: ' + s.region : '') + (s.size ? '\n평수·품목: ' + s.size : '');
+      location.href = 'sms:' + to.replace(/-/g, '') + '?&body=' + encodeURIComponent(body);
       rv.reset();
-      msg.textContent = '상담 예약이 접수됐어요. 확인 후 연락드릴게요.' + (window.HC_STORE_MODE === 'local' ? ' (시안 시연: 이 브라우저의 /admin 에서 확인할 수 있어요)' : '');
+      msg.textContent = '상담 예약이 접수됐어요. 문자 창이 열리면 전송을 눌러 주세요. 확인 후 연락드릴게요.' + (window.HC_STORE_MODE === 'local' ? ' (시안 시연: 이 브라우저의 /admin 에서 확인할 수 있어요)' : '');
       msg.classList.add('is-ok');
     }, function (err) { msg.textContent = err.message; msg.classList.add('is-err'); });
   });
