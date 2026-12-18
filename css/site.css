@@ -53,7 +53,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* 첫 화면 */
 .hero{position:relative;min-height:calc(100svh - var(--gnb) - 30px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--dark)}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kb 14s ease-out both}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 28%;animation:kb 14s ease-out both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,22,.35) 0%,rgba(8,20,22,.45) 40%,rgba(8,20,22,.88) 100%)}
 .hero-in{position:relative;padding-top:80px;padding-bottom:28px}
@@ -109,13 +109,23 @@ h2{font-size:clamp(26px,3.6vw,40px);line-height:1.25;font-weight:800;letter-spac
 .ba:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
 .ba-cap{margin-top:10px;font-weight:700;color:var(--sub)}
 
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
-.gal figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3}
-.gal .g-wide{grid-column:span 2;aspect-ratio:auto}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(180deg,transparent,rgba(8,20,22,.78));color:#fff;font-size:13px;line-height:1.45}
-.gal figcaption b{display:block;font-size:16px}
+.gal-h{margin-top:52px;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.gal-h::before{content:"";display:inline-block;width:6px;height:6px;margin:0 10px 3px 0;border-radius:50%;background:var(--teal)}
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.pair{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 4px 18px rgba(13,137,147,.06)}
+.pair-imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pair figure{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden}
+.pair img{width:100%;height:100%;object-fit:cover}
+.pair-tag{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:rgba(22,32,31,.72)}
+.pair-tag.is-after{background:var(--teal)}
+.pair-cap{padding:12px 6px 4px;font-size:14px;color:var(--sub)}
+.pair-cap b{display:block;font-size:16px;color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+.shot .ph{aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{padding:10px 4px 0;font-size:14px;color:var(--sub)}
+.shot figcaption b{display:block;font-size:16px;color:var(--ink)}
 
 /* 상황별 카드 */
 .who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
@@ -248,8 +258,9 @@ legend,.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
   .hero-cta .btn{flex:1 1 140px}
   .facts{grid-template-columns:repeat(2,1fr);row-gap:14px}
   .ba{aspect-ratio:1/1}
-  .gal{grid-template-columns:1fr 1fr;gap:10px}
-  .gal .g-wide{grid-column:1/-1;aspect-ratio:16/10}
+  .pairs{grid-template-columns:1fr;gap:14px}
+  .shots{grid-template-columns:1fr 1fr;gap:12px}
+  .gal-h{margin-top:40px;font-size:17px}
   .who{grid-template-columns:1fr}
   .xr{grid-template-columns:1fr}
   .xr-pic{min-height:200px}
