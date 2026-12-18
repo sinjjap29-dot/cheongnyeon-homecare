@@ -353,3 +353,38 @@ legend,.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
   .rv-btns .btn{width:100%}
 }
 .cmp-t{flex:1;min-width:0}
+
+/* 작업 순서 */
+.psteps{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;counter-reset:none;position:relative}
+.psteps::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:2px;background:linear-gradient(90deg,var(--teal-l),var(--teal),var(--teal-l))}
+.psteps li{position:relative;display:flex;flex-direction:column;gap:6px}
+.ps-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--teal);color:var(--teal-d);font-weight:800;font-size:14px;position:relative}
+.psteps li:first-child .ps-n,.psteps li:last-child .ps-n{background:var(--teal);color:#fff}
+.psteps b{font-size:15.5px;line-height:1.4;margin-top:6px}
+.psteps small{font-size:13.5px;color:var(--sub);line-height:1.55}
+
+/* 사진 한 장 견적 안내 */
+.pguide{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.pguide article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.pg-ic{width:64px;height:40px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pg-ic .pg-m{stroke:#D9534F}
+.pg-ic .pg-f{fill:rgba(13,137,147,.25);stroke:none}
+.pguide h3{margin-top:12px;font-size:17px;font-weight:800}
+.pguide p{margin-top:6px;font-size:14.5px;line-height:1.6;color:#3B4645}
+.pg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pb-link{display:inline-block;margin-top:4px;font-weight:700;color:var(--teal-d);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1024px){
+  .psteps{grid-template-columns:repeat(4,1fr);row-gap:24px}
+  .psteps::before{display:none}
+  .pguide{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .psteps{grid-template-columns:1fr;gap:0}
+  .psteps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding-bottom:18px;position:relative}
+  .psteps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:2px;width:2px;background:var(--teal-l)}
+  .psteps .ps-n{grid-row:span 2}
+  .psteps b{margin-top:2px}
+  .pguide{grid-template-columns:1fr;gap:10px}
+  .pg-btns .btn{width:100%}
+}
