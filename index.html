@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청년부부 홈케어 | 프리미엄 청소 전문</title>
+<meta name="claude:search" content="프리미엄 청소 전문 업체 청년부부 홈케어 홈페이지. 쇼핑몰형 구성으로 실제 청소 전후 사진 카드, 공간별 청소, 패브릭 청소, 주방·욕실, 혜택을 가로로 넘겨 보고 전화 견적 상담을 할 수 있습니다. 흰 바탕, 검정 글자, 하늘색 포인트.">
+<meta name="description" content="입주·이사·거주청소, 매트리스·소파·카페트 청소 전문 청년부부 홈케어. 서울·경기·인천 수도권 전 지역 방문. 견적 상담 010-7939-0251.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ink:#1D1D1F; --sub:#6E6E73; --sub2:#424245; --line:#E5E5EA; --bg2:#F5F5F7;
+    --sky:#3BB4F2; --sky-deep:#0A7CC4; --sky-text:#0A6FB0; --sky-light:#EAF6FD;
+    --side:58px; --gnb:48px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--gnb) + 16px)}
+  body{font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#fff;color:var(--ink);font-size:17px;line-height:1.4;letter-spacing:-.02em;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .in{padding:0 var(--side);max-width:1440px;margin:0 auto}
+
+  /* 0. 상단 메뉴 */
+  .gnb{position:sticky;top:0;z-index:60;height:var(--gnb);background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+  .gnb .in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.04em;flex-shrink:0}
+  .logo em{font-style:normal;color:var(--sky-deep)}
+  .logo svg{width:28px;height:28px}
+  .gnb nav{display:flex;gap:28px;font-size:13px;color:var(--sub2)}
+  .gnb nav a:hover{color:var(--ink)}
+  .gnb .tel{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:20px;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
+  .gnb .tel svg{width:13px;height:13px}
+
+  /* 1. 공지 띠 */
+  .notice{text-align:center;font-size:14px;line-height:22px;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .notice a{color:var(--sky-deep);white-space:nowrap}
+
+  /* 2. 히어로: 화면 가득 움직이는 작업 장면 + 어두운 막 + 가운데 문구 */
+  .hero{position:relative;min-height:calc(92vh - var(--gnb));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 24px 56px;overflow:hidden;color:#fff;background:#0E1116}
+  .hero-media{position:absolute;inset:0;z-index:0}
+  .hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+  .hero-media img.on{opacity:1;animation:kb 6s ease-out forwards}
+  @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+  .hero-media video{opacity:1}
+  .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,14,20,.70) 0%,rgba(10,14,20,.50) 45%,rgba(10,14,20,.86) 100%)}
+  .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;max-width:820px}
+  .hero-tag{font-size:13px;font-weight:700;letter-spacing:.24em;color:#9BD8FF}
+  .hero h1{font-size:64px;line-height:1.2;font-weight:800;letter-spacing:-.045em}
+  .hero h1 em{font-style:normal;color:var(--sky)}
+  .hero-sub{font-size:19px;color:rgba(255,255,255,.86)}
+  .hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
+  .btn-p,.btn-g{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:700}
+  .btn-p{background:var(--sky);color:#06263D}
+  .btn-p:hover{background:#fff}
+  .btn-g{border:1px solid rgba(255,255,255,.55);color:#fff}
+  .btn-g:hover{background:rgba(255,255,255,.12)}
+  .btn-p svg{width:17px;height:17px}
+  .ba-now{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:7px 14px;border-radius:20px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .ba-now i{width:8px;height:8px;border-radius:50%;background:#fff}
+  .ba-now.after{background:var(--sky-deep)}
+  .stats{position:relative;z-index:2;margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(820px,92vw);padding:22px 12px;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
+  .stats b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .stats span{font-size:13px;color:rgba(255,255,255,.72)}
+  .cats{margin-top:28px}
+
+  /* 3. 공간 아이콘 줄 */
+  .cats{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:24px}
+  .cats::-webkit-scrollbar{display:none}
+  .cats a{flex:0 0 120px;text-align:center;font-size:14px;font-weight:600}
+  .cats .th{width:120px;height:78px;border-radius:14px;overflow:hidden;margin-bottom:10px;background:var(--bg2);display:grid;place-items:center}
+  .cats .th img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+  .cats .th svg{width:40px;height:40px;stroke:var(--sky-deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .cats a:hover .th{outline:2px solid var(--sky)}
+
+  /* 4~9. 선반 */
+  .shelf{padding-top:56px}
+  .shelf h2{font-size:28px;line-height:35px;font-weight:700;letter-spacing:-.035em;color:var(--sub)}
+  .shelf h2 b{color:var(--sky-deep);font-weight:700}
+  .row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side);padding:23px var(--side) 30px;scrollbar-width:none;max-width:1440px;margin:0 auto}
+  .row::-webkit-scrollbar{display:none}
+  .row::after{content:"";flex:0 0 1px}
+  .nav{display:flex;justify-content:flex-end;gap:12px;margin-top:-6px}
+  .nav button{width:36px;height:36px;border-radius:50%;border:0;background:#E8E8ED;color:var(--sub2);font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+  .nav button:hover{background:#D2D2D7}
+
+  .card{position:relative;flex:0 0 auto;height:500px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:2px 4px 12px rgba(0,0,0,.08);scroll-snap-align:start;display:flex;flex-direction:column;transition:transform .3s, box-shadow .3s}
+  .card:hover{transform:scale(1.01);box-shadow:2px 4px 16px rgba(0,0,0,.14)}
+  .lbl{font-size:12px;font-weight:700;color:var(--sky-deep);letter-spacing:0}
+  .card .go{position:absolute;right:20px;bottom:20px;width:36px;height:36px;border-radius:50%;background:rgba(29,29,31,.8);color:#fff;display:grid;place-items:center;font-size:18px;z-index:2}
+  /* A. 대표 카드 */
+  .A{width:400px}
+  .A .top{padding:28px 28px 18px}
+  .A .top h3{font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.04em;margin-top:6px}
+  .A .pic{flex:1;position:relative;overflow:hidden}
+  .A .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .A .pic.split img{height:calc(50% - 2px)}
+  .A .pic.split img + .tag + img,.A .pic.split img.lo{top:auto;bottom:0}
+  .tag{position:absolute;left:14px;z-index:1;font-size:12px;font-weight:700;color:#fff;padding:4px 10px;border-radius:20px;background:rgba(29,29,31,.75)}
+  .tag.a{background:var(--sky-deep)}
+  /* B. 상품 카드 */
+  .B{width:313px}
+  .B .pic{height:250px;position:relative;overflow:hidden;background:var(--bg2)}
+  .B .pic img{width:100%;height:100%;object-fit:cover}
+  .B .pic.ico{display:grid;place-items:center;background:var(--sky-light)}
+  .B .pic.ico svg{width:96px;height:96px;stroke:var(--sky-deep);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+  .B .txt{padding:22px 28px}
+  .B .txt h3{font-size:19px;line-height:25px;font-weight:700;margin-top:6px;letter-spacing:-.03em}
+  .B .txt p{font-size:14px;color:var(--sub);margin-top:6px}
+  /* C. 기획 카드 */
+  .C{width:400px;justify-content:space-between;padding:28px;color:#fff;background:var(--sky-deep)}
+  .C.dark{background:var(--ink)}
+  .C .lbl{color:rgba(255,255,255,.8)}
+  .C h3{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.045em;margin-top:8px}
+  .C .big{font-size:80px;line-height:1;font-weight:800;letter-spacing:-.04em}
+  .C .big small{font-size:24px;margin-left:8px;letter-spacing:-.02em;font-weight:700}
+  .C .big{white-space:nowrap}
+  .C.photo{background:#111}
+  .C.photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .C.photo::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.08) 38%,rgba(0,0,0,.08) 60%,rgba(0,0,0,.7) 100%)}
+  .C.photo > div{position:relative;z-index:1}
+  .C.photo .lbl{color:#8FD3FF}
+  /* D. 반 높이 카드 2단 */
+  .D{flex:0 0 313px;display:flex;flex-direction:column;gap:20px;scroll-snap-align:start}
+  .D .card{height:240px;width:313px;padding:28px;justify-content:space-between}
+  .D .card svg{width:40px;height:40px;stroke:var(--sky-deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .D .card h3{font-size:21px;line-height:27px;font-weight:700;letter-spacing:-.035em}
+  .D .card.sky{background:var(--sky-light)}
+  /* E. 넓은 카드 */
+  .E{width:480px}
+  .E .top{padding:28px}
+  .E .top h3{font-size:28px;line-height:35px;font-weight:700;letter-spacing:-.04em;margin-top:6px}
+  .E .top p{font-size:15px;color:var(--sub);margin-top:8px}
+  .E .pic{flex:1;position:relative;overflow:hidden}
+  .E .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .E .pic .tag{top:14px}
+  .E .pic .tag.a{left:calc(50% + 14px)}
+
+  /* 10. 빠른 링크 */
+  .quick{padding-top:56px}
+  .quick h2{font-size:28px;font-weight:700;letter-spacing:-.035em}
+  .pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .pills a{height:40px;display:inline-flex;align-items:center;padding:0 18px;border:.8px solid var(--ink);border-radius:20px;font-size:14px}
+  .pills a:hover{background:var(--ink);color:#fff}
+  .pills a.main{background:var(--sky-deep);border-color:var(--sky-deep);color:#fff;font-weight:700}
+
+  /* 11. 각주·푸터 */
+  footer{margin-top:72px;background:var(--bg2);padding:32px 0 48px;font-size:12px;line-height:1.7;color:var(--sub)}
+  footer p + p{margin-top:8px}
+  footer .fl{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--ink);margin-top:22px;padding-top:18px;border-top:1px solid #D2D2D7}
+  footer .fl svg{width:24px;height:24px}
+  footer a{color:var(--sky-deep)}
+
+  /* 상담 버튼 */
+  .fab{position:fixed;right:32px;bottom:40px;z-index:70;width:72px;height:72px;border-radius:50%;background:var(--sky-deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;line-height:1.25;text-align:center;box-shadow:0 10px 24px rgba(10,124,196,.35);border:2px solid #fff}
+  .fab:hover{background:var(--ink)}
+  .mbar{display:none}
+
+  /* ───── 반응형 ───── */
+  @media (max-width:1100px){
+    .gnb nav{gap:18px}
+    .hero h1{font-size:54px}
+  }
+  @media (max-width:860px){
+    :root{--side:20px;--gnb:52px}
+    .gnb nav{display:none}
+    .notice{font-size:13px;padding:10px 16px}
+    .hero{min-height:calc(100svh - var(--gnb) - 60px);padding:64px 20px 36px}
+    .hero h1{font-size:38px}
+    .hero-sub{font-size:16px}
+    .hero-tag{font-size:11px}
+    .hero-inner{gap:16px}
+    .btn-p,.btn-g{height:50px;padding:0 22px;font-size:15px}
+    .stats{grid-template-columns:repeat(2,1fr);margin-top:34px;padding:16px 8px;gap:14px 8px}
+    .stats b{font-size:24px}
+    .cats{margin-top:20px}
+    .cats{gap:14px;padding-bottom:14px}
+    .cats a{flex-basis:88px;font-size:13px}
+    .cats .th{width:88px;height:62px;border-radius:12px}
+    .shelf{padding-top:40px}
+    .shelf h2{font-size:22px;line-height:29px}
+    .row{gap:14px;padding-top:16px;padding-bottom:22px}
+    .card{height:440px;border-radius:22px}
+    .A,.C{width:82vw;max-width:360px}
+    .B{width:68vw;max-width:290px}
+    .B .pic{height:220px}
+    .E{width:86vw;max-width:400px}
+    .D{flex-basis:68vw;max-width:290px}
+    .D .card{width:100%;height:210px;padding:22px}
+    .A .top,.E .top,.C{padding:22px}
+    .A .top h3,.E .top h3{font-size:22px;line-height:28px}
+    .C h3{font-size:27px;line-height:33px}
+    .C .big{font-size:60px}
+    .nav{display:none}
+    .quick h2{font-size:22px}
+    .fab{display:none}
+    body{padding-bottom:78px}
+    .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .mbar a{flex:1;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:17px;border-radius:14px}
+    .mbar .call{background:var(--sky-deep);color:#fff;flex:2.4}
+    .mbar .top{background:var(--bg2)}
+    .mbar svg{width:18px;height:18px}
+  }
+  @media (max-width:380px){
+    .hero h1{font-size:32px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<div role="note" style="background:#111827;color:#fff;font-size:13px;line-height:1.5;text-align:center;padding:8px 16px;font-family:inherit">디렉트웍스 제안용 시안 · 계약 전 비공개 페이지이며, 업체의 공식 홈페이지가 아닙니다.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CC6FA"/><stop offset="1" stop-color="#0A7CC4"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="10" fill="url(#lg)"/>
+      <path d="M7.5 19.5 20 9l12.5 10.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16.4" cy="21.6" r="2.4" fill="#fff"/><circle cx="23.6" cy="21.6" r="2.4" fill="#fff"/>
+      <path d="M12.4 31c0-3 1.8-5 4-5s4 2 4 5zM19.6 31c0-3 1.8-5 4-5s4 2 4 5z" fill="#fff"/>
+      <path d="M31.5 5.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="16" rx="3"/><path d="M6 26h36M10 34v6M38 34v6M10 18v-6h28v6"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 48 48"><path d="M8 22v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 26a4 4 0 0 1 8 0v4h24v-4a4 4 0 0 1 8 0v10H4z"/><path d="M8 36v4M40 36v4"/></symbol>
+    <symbol id="i-rug" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="2"/><path d="M6 16h36M6 32h36M12 10v28M36 10v28"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 48 48"><path d="M14 6h20v18H14zM10 24h28v6H10zM14 30v12M34 30v12"/></symbol>
+  </defs>
+</svg>
+
+<!-- 0. 상단 메뉴 -->
+<header class="gnb">
+  <div class="in">
+    <a href="#top" class="logo"><svg><use href="#logo"/></svg>청년부부 <em>홈케어</em></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#recent">전·후 사진</a>
+      <a href="#space">입주·이사청소</a>
+      <a href="#space">거주청소</a>
+      <a href="#kitchen">주방·욕실</a>
+      <a href="#fabric">매트리스·소파</a>
+      <a href="#only">우리만의 약속</a>
+      <a href="#benefit">혜택</a>
+    </nav>
+    <a class="tel" href="tel:01079390251"><svg><use href="#i-tel"/></svg>견적 상담</a>
+  </div>
+</header>
+
+<!-- 1. 공지 띠 -->
+<div class="notice">리뷰 남기면 <b>5,000원 바로 페이백</b> · 서울·경기·인천 수도권 전 지역 방문 <a href="#benefit">자세히 보기 ›</a></div>
+
+<main id="top">
+  <!-- 2. 히어로 -->
+  <section class="hero">
+    <!-- 작업 영상이 생기면: <video src="images/hero.mp4" autoplay muted loop playsinline poster="images/living-after.jpg"></video> 로 아래 이미지들을 바꾸면 됩니다 -->
+    <div class="hero-media" aria-hidden="true">
+      <img class="on" src="images/living-before.jpg" alt="" data-ba="청소 전" fetchpriority="high">
+      <img src="images/living-after.jpg" alt="" data-ba="청소 후">
+      <img src="images/bath-before.jpg" alt="" data-ba="청소 전">
+      <img src="images/bath-after.jpg" alt="" data-ba="청소 후">
+      <img src="images/veranda-before.jpg" alt="" data-ba="청소 전">
+      <img src="images/veranda-after.jpg" alt="" data-ba="청소 후">
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <span class="hero-tag">PREMIUM HOME CLEANING</span>
+      <span class="ba-now" id="baNow"><i></i>청소 전</span>
+      <h1>같은 집, 맞습니다.<br><em>청소만</em> 했습니다.</h1>
+      <p class="hero-sub">대기업 청소 경력 8년, 청년부부가 직접 갑니다.</p>
+      <div class="hero-ctas">
+        <a class="btn-p" href="tel:01079390251"><svg><use href="#i-tel"/></svg>전화 견적 010-7939-0251</a>
+        <a class="btn-g" href="#recent">전·후 사진 보기</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>★ 5.0</b><span>고객 평점</span></div>
+      <div><b>8년</b><span>청소 경력</span></div>
+      <div><b>5명</b><span>전문 팀</span></div>
+      <div><b>수도권</b><span>전 지역 방문</span></div>
+    </div>
+  </section>
+
+  <!-- 3. 공간 아이콘 줄 -->
+  <nav class="cats in" aria-label="공간별 바로가기">
+    <a href="#space"><div class="th"><img src="images/floor.jpg" alt=""></div>입주청소</a>
+    <a href="#space"><div class="th"><img src="images/veranda-after.jpg" alt="" style="object-position:center"></div>거주청소</a>
+    <a href="#kitchen"><div class="th"><img src="images/sink.jpg" alt=""></div>주방</a>
+    <a href="#kitchen"><div class="th"><img src="images/shower.jpg" alt=""></div>욕실</a>
+    <a href="#space"><div class="th"><img src="images/window.jpg" alt=""></div>창틀</a>
+    <a href="#fabric"><div class="th"><svg><use href="#i-bed"/></svg></div>매트리스</a>
+    <a href="#fabric"><div class="th"><svg><use href="#i-sofa"/></svg></div>소파</a>
+    <a href="#fabric"><div class="th"><svg><use href="#i-rug"/></svg></div>카페트</a>
+  </nav>
+
+  <!-- 4. 선반 1: 최근 시공 (A 대표 카드) -->
+  <section class="shelf" id="recent">
+    <h2 class="in"><b>최근 시공.</b> 같은 집, 다른 공간.</h2>
+    <div class="row">
+      <article class="card A"><div class="top"><span class="lbl">거실</span><h3>짐 정리부터 바닥 광까지</h3></div><div class="pic split"><img src="images/living-before.jpg" alt="거실 청소 전"><img class="lo" src="images/living-after.jpg" alt="거실 청소 후"><span class="tag" style="top:12px">전</span><span class="tag a" style="top:calc(50% + 12px)">후</span></div></article>
+      <article class="card A"><div class="top"><span class="lbl">화장실</span><h3>물때 · 곰팡이 싹</h3></div><div class="pic split"><img src="images/bath-before.jpg" alt="화장실 청소 전"><img class="lo" src="images/bath-after.jpg" alt="화장실 청소 후"><span class="tag" style="top:12px">전</span><span class="tag a" style="top:calc(50% + 12px)">후</span></div></article>
+      <article class="card A"><div class="top"><span class="lbl">베란다</span><h3>쌓인 짐까지 한 번에</h3></div><div class="pic split"><img src="images/veranda-before.jpg" alt="베란다 청소 전"><img class="lo" src="images/veranda-after.jpg" alt="베란다 청소 후"><span class="tag" style="top:12px">전</span><span class="tag a" style="top:calc(50% + 12px)">후</span></div></article>
+      <article class="card A"><div class="top"><span class="lbl">주방</span><h3>싱크대 광 되살리기</h3></div><div class="pic"><img src="images/sink.jpg" alt="싱크대 청소 전과 후"></div></article>
+      <article class="card A"><div class="top"><span class="lbl">주방</span><h3>기름때 낀 후드 필터</h3></div><div class="pic"><img src="images/hood.jpg" alt="후드 청소 전과 후"></div></article>
+    </div>
+    <div class="in nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><button type="button" data-dir="1" aria-label="다음">›</button></div>
+  </section>
+
+  <!-- 5. 선반 2: 공간별 청소 (C + B) -->
+  <section class="shelf" id="space">
+    <h2 class="in"><b>공간별 청소.</b> 우리 집에 맞게.</h2>
+    <div class="row">
+      <article class="card C photo"><img class="bg" src="images/veranda-after.jpg" alt="" loading="lazy"><div><span class="lbl">맞춤 공정</span><h3>소재부터 보고<br>세제를 고릅니다.</h3></div><div class="big">8<small>년 경력</small></div></article>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/floor.jpg" alt="방 바닥 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">입주청소</span><h3>새집 바닥 찌든 때</h3><p>전화 견적</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/entrance.jpg" alt="현관 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">이사청소</span><h3>현관부터 깔끔하게</h3><p>전화 견적</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/veranda-after.jpg" alt="청소 후 베란다" loading="lazy"></div><div class="txt"><span class="lbl">거주청소</span><h3>살면서 쌓인 때까지</h3><p>전화 견적</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/closet.jpg" alt="수납장 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">정리청소</span><h3>수납장 속까지</h3><p>전화 견적</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/window.jpg" alt="창틀 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">창틀 · 샷시</span><h3>레일 구석 먼지</h3><p>전화 견적</p></div><span class="go">›</span></a>
+    </div>
+    <div class="in nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><button type="button" data-dir="1" aria-label="다음">›</button></div>
+  </section>
+
+  <!-- 6. 선반 3: 패브릭 (C + B) -->
+  <section class="shelf" id="fabric">
+    <h2 class="in"><b>패브릭 딥클리닝.</b> 1개 1~2시간이면 끝.</h2>
+    <div class="row">
+      <article class="card C photo"><img class="bg" src="images/living-after.jpg" alt="" loading="lazy"><div><span class="lbl">고온 스팀 살균</span><h3>진드기 · 얼룩 ·<br>반려동물 냄새까지.</h3></div><div class="big">1~2<small>시간</small></div></article>
+      <a class="card B" href="tel:01079390251"><div class="pic ico"><svg><use href="#i-bed"/></svg></div><div class="txt"><span class="lbl">슈퍼싱글 · 퀸</span><h3>매트리스</h3><p>1개 약 1~2시간</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic ico"><svg><use href="#i-sofa"/></svg></div><div class="txt"><span class="lbl">패브릭</span><h3>소파</h3><p>약 1~2시간</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic ico"><svg><use href="#i-rug"/></svg></div><div class="txt"><span class="lbl">크기별</span><h3>카페트</h3><p>약 30분~2시간</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic ico"><svg><use href="#i-chair"/></svg></div><div class="txt"><span class="lbl">패브릭 의자</span><h3>의자</h3><p>전화 견적</p></div><span class="go">›</span></a>
+    </div>
+    <div class="in nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><button type="button" data-dir="1" aria-label="다음">›</button></div>
+  </section>
+
+  <!-- 7. 선반 4: 주방·욕실 (B) -->
+  <section class="shelf" id="kitchen">
+    <h2 class="in"><b>주방 · 욕실.</b> 매일 쓰는 곳부터.</h2>
+    <div class="row">
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/sink.jpg" alt="싱크대 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">주방</span><h3>싱크대</h3><p>얼룩 · 물때</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/range.jpg" alt="가스레인지 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">주방</span><h3>가스레인지</h3><p>기름때 · 삼발이</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/hood.jpg" alt="후드 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">주방</span><h3>후드 필터</h3><p>찌든 기름</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/basin.jpg" alt="세면대 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">욕실</span><h3>세면대</h3><p>누런 물때</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/shower.jpg" alt="샤워부스 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">욕실</span><h3>샤워부스</h3><p>곰팡이 · 줄눈</p></div><span class="go">›</span></a>
+      <a class="card B" href="tel:01079390251"><div class="pic"><img src="images/drain.jpg" alt="욕실 배수구 청소 전과 후" loading="lazy"></div><div class="txt"><span class="lbl">욕실</span><h3>바닥 · 배수구</h3><p>찌든 때</p></div><span class="go">›</span></a>
+    </div>
+    <div class="in nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><button type="button" data-dir="1" aria-label="다음">›</button></div>
+  </section>
+
+  <!-- 8. 선반 5: 우리만의 약속 (A + D + E) -->
+  <section class="shelf" id="only">
+    <h2 class="in"><b>오직 청년부부 홈케어.</b> 끝까지 책임집니다.</h2>
+    <div class="row">
+      <article class="card A"><div class="top"><span class="lbl">전·후 사진 제공</span><h3>말 대신 사진으로<br>보여 드립니다.</h3></div><div class="pic"><img src="images/basin.jpg" alt="세면대 청소 전과 후" loading="lazy"></div></article>
+      <div class="D">
+        <article class="card sky"><svg viewBox="0 0 24 24"><path d="M12 21c5-3 8-7 8-11a8 8 0 0 0-16 0c0 4 3 8 8 11z"/><path d="M12 7v8M9 11l3-3 3 3"/></svg><h3>친환경 천연세제만<br>씁니다.</h3></article>
+        <article class="card"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>문제 생기면<br>A/S 진행합니다.</h3></article>
+      </div>
+      <article class="card E"><div class="top"><span class="lbl">대기업 청소 경력 8년</span><h3>5명 전문 팀이<br>직접 방문합니다.</h3><p>100% 방문 출장 · 수도권 전 지역</p></div><div class="pic"><img src="images/bath-wide.jpg" alt="화장실 청소 전과 후" loading="lazy"><span class="tag">전</span><span class="tag a">후</span></div></article>
+      <div class="D">
+        <article class="card"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><h3>사진만 보내도<br>견적 안내.</h3></article>
+        <article class="card sky"><svg viewBox="0 0 24 24"><path d="M8 4c0 2 2 2 2 4s-2 2-2 4M12 3c0 2 2 2 2 4s-2 2-2 4M16 4c0 2 2 2 2 4s-2 2-2 4"/><path d="M4 15h16l-2 6H6z"/></svg><h3>고온 스팀으로<br>살균까지.</h3></article>
+      </div>
+    </div>
+    <div class="in nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><button type="button" data-dir="1" aria-label="다음">›</button></div>
+  </section>
+
+  <!-- 9. 선반 6: 혜택 -->
+  <section class="shelf" id="benefit">
+    <h2 class="in"><b>혜택.</b> 맡길수록 이득입니다.</h2>
+    <div class="row">
+      <article class="card C photo"><img class="bg" src="images/bath-after.jpg" alt="" loading="lazy"><div><span class="lbl">리뷰 이벤트¹</span><h3>이용 후기 남기면<br>바로 페이백.</h3></div><div class="big">5,000<small>원</small></div></article>
+      <article class="card E"><div class="top"><span class="lbl">함께 예약</span><h3>입주청소 + 매트리스,<br>하루에 한 번에.</h3><p>방문 한 번으로 일정·견적까지</p></div><div class="pic"><img src="images/veranda-wide.jpg" alt="베란다 청소 전과 후" loading="lazy"><span class="tag">전</span><span class="tag a">후</span></div></article>
+      <article class="card C photo"><img class="bg" src="images/sink.jpg" alt="" loading="lazy" style="object-position:center bottom"><div><span class="lbl">결제 방법</span><h3>카드 · 계좌이체<br>현금 · 세금계산서</h3></div><div class="big">06~23<small>시 상담</small></div></article>
+    </div>
+    <div class="in nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><button type="button" data-dir="1" aria-label="다음">›</button></div>
+  </section>
+
+  <!-- 10. 빠른 링크 -->
+  <section class="quick in">
+    <h2>빠른 링크</h2>
+    <div class="pills">
+      <a class="main" href="tel:01079390251">전화 견적 상담</a>
+      <a href="#space">공간별 청소</a>
+      <a href="#recent">전·후 사진</a>
+      <a href="#benefit">결제 방법</a>
+      <a href="#top">맨 위로</a>
+    </div>
+  </section>
+</main>
+
+<!-- 11. 각주 · 푸터 -->
+<footer>
+  <div class="in">
+    <p>¹ 리뷰 페이백은 서비스 이용 후 후기를 남기고 알려 주신 고객님께 드립니다. 후기에 개인정보는 쓰지 말아 주세요.</p>
+    <p>작업 시간은 크기·수량·오염 정도에 따라 달라질 수 있습니다. 기존 변색·마모·찢어짐은 작업 전에 안내드리며, 예약 확정 후 단순 변심 취소는 수수료가 생길 수 있습니다.</p>
+    <div class="fl"><svg><use href="#logo"/></svg>청년부부 홈케어</div>
+    <p>견적 상담 <a href="tel:01079390251">010-7939-0251</a> · 상담 06:00 ~ 23:00 · 서울·경기·인천 수도권 전 지역 방문</p>
+    <p>© 2026 청년부부 홈케어</p>
+  </div>
+</footer>
+
+<a class="fab" href="tel:01079390251">무료<br>견적 상담</a>
+<div class="mbar">
+  <a class="call" href="tel:01079390251"><svg><use href="#i-tel"/></svg>전화 견적 상담</a>
+  <a class="top" href="#top" aria-label="맨 위로">↑ 위로</a>
+</div>
+
+<script>
+// 히어로: 전·후 장면을 영상처럼 차례로 보여 줌
+{
+  const imgs = [...document.querySelectorAll(".hero-media img")];
+  const badge = document.getElementById("baNow");
+  let i = 0;
+  const show = n => {
+    imgs.forEach((im, k) => { im.classList.toggle("on", k === n); });
+    const t = imgs[n].dataset.ba;
+    badge.lastChild.textContent = t;
+    badge.classList.toggle("after", t === "청소 후");
+  };
+  if (imgs.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => { i = (i + 1) % imgs.length; show(i); }, 3000);
+  }
+}
+document.querySelectorAll('.shelf .nav').forEach(nav => {
+  const row = nav.previousElementSibling;
+  nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    row.scrollBy({ left: Number(b.dataset.dir) * row.clientWidth * 0.7, behavior: 'smooth' });
+  }));
+});
+</script>
+</body>
+</html>
