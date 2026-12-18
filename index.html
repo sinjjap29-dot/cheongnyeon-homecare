@@ -32,10 +32,10 @@
 
 <main id="top">
   <!-- 첫 화면 -->
-  <section class="hero">
+  <section class="hero" data-purify="dark" data-purify-mode="top">
     <div class="hero-bg ph"><img data-ph src="images/01_hero_apartment_livingroom.jpg" alt="청년부부홈케어가 청소를 마친 거실" fetchpriority="high"></div>
     <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="in hero-in">
+    <div class="in hero-in" data-purify-before>
       <ul class="badges" aria-label="약속">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>청년부부 직접 방문</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>하루 2곳 이하 정성 시공</li>
@@ -169,8 +169,8 @@
   </section>
 
   <!-- 새집증후군 케어 -->
-  <section id="newhome" class="sec">
-    <div class="in">
+  <section id="newhome" class="sec fx-sec" data-purify="light" data-purify-mode="enter">
+    <div class="in" data-purify-before>
       <p class="eyebrow">NEW HOME CARE</p>
       <h2 data-reveal>새집증후군, 어디까지 어떻게 잡나요?</h2>
       <p class="lead" data-reveal>향기로 덮는 마스킹이 아니라, 숨은 곳의 분진을 <b>빼내고 · 닦고 · 살균하고 · 마무리</b>합니다.</p>
@@ -581,6 +581,7 @@
 <script src="js/config.js"></script>
 <script src="js/store.js"></script>
 <script src="js/site.js"></script>
+<script src="js/purify.js" defer></script>
 <script>
 // 상황별 카드 → 진단서에 미리 골라 두기
 document.querySelectorAll('[data-pick]').forEach(function (a) {

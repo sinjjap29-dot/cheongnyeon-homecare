@@ -451,3 +451,8 @@ legend,.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
   .hero-in{padding-top:44px}
   .hero-field{font-size:12.5px;gap:2px 6px;padding:6px 10px;letter-spacing:-.03em}
 }
+
+/* 분진 → 스팀 정화 배경(js/purify.js). 캔버스는 클릭·선택을 막지 않음 */
+.purify-cv{position:absolute;inset:0;z-index:0;pointer-events:none;display:block}
+.fx-sec{position:relative;overflow:hidden}
+.fx-sec>.in{position:relative;z-index:1}
