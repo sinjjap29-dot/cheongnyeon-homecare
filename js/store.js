@@ -72,7 +72,7 @@
         { name: '[가짜] 이준호', phone: '010-0000-0002', service: '소파·패브릭 케어', region: '서울', size: '3인 소파', pets: true, wishDate: d(3), marketingConsent: false },
         { name: '[가짜] 박서연', phone: '010-0000-0003', service: '매트리스 케어', region: '경기', size: '퀸 1개', wishDate: d(9), marketingConsent: true },
         { name: '[가짜] 최도윤', phone: '010-0000-0004', service: '거주 청소', region: '인천', size: '24평', kids: true, pets: true, wishDate: d(-6), marketingConsent: true },
-        { name: '[가짜] 정하은', phone: '010-0000-0005', service: '입주·이사 청소', region: '인천', size: '18평', wishDate: d(12), marketingConsent: false },
+        { name: '[가짜] 정하은', phone: '010-0000-0005', service: '입주·이사 청소 + 새집증후군 케어(입주청소와 함께)', region: '인천', size: '18평', wishDate: d(12), marketingConsent: false },
       ];
       var list = read();
       base.forEach(function (b, i) {

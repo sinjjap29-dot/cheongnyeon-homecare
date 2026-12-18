@@ -404,3 +404,50 @@ legend,.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
   .rv-list::-webkit-scrollbar{display:none}
   .rc{flex:0 0 86%;scroll-snap-align:start}
 }
+
+/* 첫 화면: 전문 분야 줄 + 전문 공정 설명 */
+.hero-field{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:14px;padding:7px 14px;border-radius:10px;background:rgba(8,20,22,.55);border-left:3px solid #7FE3EA;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:#fff;animation:rise .7s .05s both}
+.hero-field b{color:#7FE3EA}
+.hero-field i{font-style:normal;color:rgba(255,255,255,.5)}
+.hero-desc{margin-top:12px;max-width:680px;font-size:clamp(14.5px,1.5vw,16.5px);line-height:1.65;color:rgba(255,255,255,.88);animation:rise .8s .42s both}
+.hero-desc b{color:#fff;font-weight:700}
+.who h3 em{font-style:normal;color:var(--teal)}
+
+/* 새집증후군 케어 */
+.nh{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:32px}
+.nh-scope,.nh-steps,.nh-tip,.nh-honest{border-radius:20px;padding:24px 24px 22px}
+.nh-scope{background:var(--teal-l)}
+.nh-steps{background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(13,137,147,.07)}
+.nh-h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.nh-h span{color:var(--teal);font-size:19px}
+.nh-check{list-style:none;padding:0;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.nh-check li{position:relative;padding:12px 14px 12px 40px;border-radius:14px;background:#fff;font-size:14px;line-height:1.55;color:var(--sub)}
+.nh-check li::before{content:"";position:absolute;left:14px;top:15px;width:16px;height:16px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.nh-check b{display:block;font-size:15px;color:var(--ink)}
+.nh-steps ol{list-style:none;padding:0;margin-top:14px;counter-reset:nh;display:flex;flex-direction:column;gap:4px}
+.nh-steps li{counter-increment:nh;position:relative;padding:12px 0 12px 52px;font-size:14px;line-height:1.55;color:var(--sub)}
+.nh-steps li::before{content:counter(nh);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:800;font-size:15px}
+.nh-steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:48px;bottom:-6px;width:2px;background:var(--teal-l)}
+.nh-steps li b{display:block;font-size:15.5px;color:var(--ink)}
+.nh-extra{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--off);font-size:14px}
+.nh-extra p{font-weight:800;color:var(--teal-d)}
+.nh-extra ul{margin:4px 0 0 18px}
+.nh-boxes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.nh-tip{background:#fff;border:1px solid var(--line)}
+.nh-honest{background:#FFF8EC;border:1px solid #F1DFBE}
+.nh-honest .nh-h span{color:#B27A1E}
+.nh-tip p,.nh-honest p{margin-top:10px;font-size:14.5px;line-height:1.65;color:#3B4645}
+.nh-cta{margin-top:22px;display:flex;justify-content:center}
+
+@media (max-width:768px){
+  .hero-field{font-size:13px;padding:6px 11px;margin-bottom:12px}
+  .hero-desc{font-size:14px;margin-top:10px}
+  .nh,.nh-boxes{grid-template-columns:1fr;gap:12px}
+  .nh-scope,.nh-steps,.nh-tip,.nh-honest{padding:18px 16px}
+  .nh-cta .btn{width:100%}
+}
+@media (max-width:768px){
+  .hero .badges{display:none}
+  .hero-in{padding-top:44px}
+  .hero-field{font-size:12.5px;gap:2px 6px;padding:6px 10px;letter-spacing:-.03em}
+}

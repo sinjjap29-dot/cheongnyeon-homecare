@@ -106,7 +106,8 @@
   function summary() {
     var who = [val('kids') && '아이', val('pets') && '반려동물'].filter(Boolean).join('·');
     return {
-      service: val('service'), region: val('region'), size: val('size'), who: who,
+      service: val('service'), nhs: (form.querySelector('input[name=nhs]:checked') || {}).value || '',
+      region: val('region'), size: val('size'), who: who,
       wishDate: val('wishDate'), contact: val('contact'),
     };
   }
@@ -114,6 +115,7 @@
     return [
       '[청년부부홈케어 견적 문의]',
       '서비스: ' + s.service,
+      s.nhs ? '새집증후군 케어: ' + s.nhs : '',
       '지역: ' + s.region,
       '평수·품목: ' + (s.size || '상담 때 말씀드릴게요'),
       '아이·반려동물: ' + (s.who || '없음'),
@@ -125,9 +127,10 @@
   function render() {
     var s = summary();
     var care = (CARE[s.service] || []).slice();
+    if (s.nhs) care.push('새집증후군 케어(' + s.nhs + '): 수납장·서랍 탈거 분진 제거 → 천연세제 습식 → 고온 스팀·UV → 피톤치드', '작업 후 환기 방법·입실 가능 시점 현장 안내');
     if (s.who) care.push('친환경 세제·고온 스팀 위주로 진행(' + s.who + ' 안심)');
     if (val('pets')) care.push('반려동물 냄새·오줌 얼룩 부위 미리 알려 주세요');
-    $('#dc-title').textContent = s.region + ' · ' + s.service;
+    $('#dc-title').textContent = s.region + ' · ' + s.service + (s.nhs ? ' + 새집증후군 케어' : '');
     $('#dc-meta').textContent = [s.size || '평수·품목 미입력', s.who ? s.who + ' 있음' : '', s.wishDate ? s.wishDate + ' 희망' : ''].filter(Boolean).join(' · ');
     $('#dc-care').innerHTML = '';
     care.forEach(function (c) { var li = document.createElement('li'); li.textContent = c; $('#dc-care').appendChild(li); });
@@ -138,7 +141,7 @@
     card.hidden = false;
     card.classList.remove('is-pop'); void card.offsetWidth; card.classList.add('is-pop');
     // 상담 예약 폼에도 같은 선택을 넘김
-    $('#rv-summary').textContent = s.region + ' · ' + s.service + (s.size ? ' · ' + s.size : '');
+    $('#rv-summary').textContent = s.region + ' · ' + s.service + (s.nhs ? ' + 새집증후군 케어(' + s.nhs + ')' : '') + (s.size ? ' · ' + s.size : '');
     $('#rv-date').value = $('#rv-date').value || s.wishDate;
     if (s.contact && !$('#rv-phone').value) $('#rv-phone').value = s.contact;
   }
@@ -160,7 +163,7 @@
     var s = summary();
     window.HC_STORE.add({
       name: rv.elements.name.value, phone: rv.elements.phone.value, wishDate: rv.elements.wishDate.value,
-      service: s.service, region: s.region, size: s.size, kids: val('kids'), pets: val('pets'),
+      service: s.service + (s.nhs ? ' + 새집증후군 케어(' + s.nhs + ')' : ''), region: s.region, size: s.size, kids: val('kids'), pets: val('pets'),
       privacyConsent: rv.elements.privacy.checked, marketingConsent: rv.elements.marketing.checked,
     }).then(function () {
       rv.reset();
@@ -177,7 +180,7 @@
 
   /* 맨 아래 고정 띠의 문자 버튼: 기본 문의 문구 */
   $$('[data-sms]').forEach(function (a) {
-    a.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent('[청년부부홈케어 견적 문의]\n서비스: \n지역: \n평수·품목: \n사진 첨부해서 보내 드릴게요.');
+    a.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent('[청년부부홈케어 견적 문의]\n서비스: \n새집증후군 케어: (필요 없음 / 입주청소와 함께 / 단독)\n지역: \n평수·품목: \n사진 첨부해서 보내 드릴게요.');
   });
 })();
 
@@ -231,4 +234,13 @@
   list.addEventListener('scroll', function () { window.requestAnimationFrame(count); }, { passive: true });
   if (mq.addEventListener) mq.addEventListener('change', draw); else mq.addListener(draw);
   draw();
+})();
+
+/* 설정 파일: 새집증후군 추가 공정(확인된 것만 켜기) */
+(function () {
+  var list = (window.HC_CONFIG || {}).newHomeExtras || [];
+  var box = document.getElementById('nh-extra'); if (!box || !list.length) return;
+  var ul = box.querySelector('ul');
+  list.forEach(function (t) { var li = document.createElement('li'); li.textContent = String(t); ul.appendChild(li); });
+  box.hidden = false;
 })();
