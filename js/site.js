@@ -1,0 +1,163 @@
+/* 청년부부홈케어 홈: 전·후 슬라이더, 공간 도감 탭, 10초 진단서(문자·톡톡), 상담 예약 */
+(function () {
+  var PHONE = '01079390251';
+  var TALK = 'https://talk.naver.com/wov1911';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  /* 사진이 아직 없으면 자리 표시만(깨진 그림 대신) */
+  $$('img[data-ph]').forEach(function (img) {
+    var miss = function () { var b = img.closest('.ph'); if (!b.dataset.file) b.dataset.file = img.getAttribute('src').split('/').pop(); b.classList.add('is-missing'); };
+    if (img.complete && !img.naturalWidth) miss(); else img.addEventListener('error', miss);
+  });
+
+  /* 머리글 그림자 */
+  var head = $('.gnb');
+  var onScroll = function () { head.classList.toggle('is-scrolled', scrollY > 8); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* 등장 효과: 화면 아래 끝을 지난 것은 모두 보이게(빠르게 넘겨도 빈칸이 남지 않게) */
+  var pend = $$('[data-reveal]');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) pend.forEach(function (el) { el.classList.add('is-in'); });
+  else {
+    var ticking = false;
+    var check = function () {
+      ticking = false;
+      var lim = innerHeight * 0.92;
+      pend = pend.filter(function (el) {
+        if (el.getBoundingClientRect().top < lim) { el.classList.add('is-in'); return false; }
+        return true;
+      });
+      if (!pend.length) removeEventListener('scroll', onS);
+    };
+    var onS = function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); check();
+  }
+
+  /* 탭 공통(전·후 슬라이더 탭, 공간 도감 탭): 화살표 키로도 이동 */
+  $$('[role="tablist"]').forEach(function (list) {
+    var tabs = $$('[role="tab"]', list);
+    var pick = function (t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); }
+      });
+    });
+  });
+
+  /* 전·후 드래그 슬라이더: 손가락·마우스로 밀거나, 키보드 화살표(가려진 range 입력) */
+  $$('.ba').forEach(function (ba) {
+    var range = $('input[type=range]', ba);
+    var set = function (v) { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--pos', v + '%'); range.value = v; };
+    var fromX = function (x) { var r = ba.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
+    var drag = false;
+    ba.addEventListener('pointerdown', function (e) { drag = true; ba.setPointerCapture(e.pointerId); fromX(e.clientX); });
+    ba.addEventListener('pointermove', function (e) { if (drag) fromX(e.clientX); });
+    ba.addEventListener('pointerup', function () { drag = false; });
+    ba.addEventListener('pointercancel', function () { drag = false; });
+    range.addEventListener('input', function () { set(+range.value); });
+    set(50);
+    // 처음 화면에 들어올 때 한 번 살짝 밀어 보여 주기(손으로 밀 수 있다는 힌트)
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var o = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; o.disconnect();
+        ba.classList.add('is-hint'); setTimeout(function () { ba.classList.remove('is-hint'); }, 1600);
+      }, { threshold: .5 }); o.observe(ba);
+    }
+  });
+
+  /* 10초 맞춤 케어 진단서 */
+  var form = $('#diag-form'), card = $('#diag-card');
+  var val = function (name) { var el = form.elements[name]; return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; };
+  var CARE = {
+    '입주·이사 청소': ['공사 분진·창틀 레일 먼지 집중', '주방·욕실 물때와 찌든 때 딥클리닝', '피톤치드 마무리'],
+    '거주 청소': ['생활 먼지·주방 기름때·욕실 물때', '창틀·베란다 레일', '건식·습식 딥클리닝'],
+    '매트리스 케어': ['보이지 않는 진드기·각질 먼지', '고온 스팀 살균 + UV 살균', '피톤치드 마무리'],
+    '소파·패브릭 케어': ['얼룩·생활 오염', '고온 스팀 살균', '건식·습식 딥클리닝'],
+    '단체·공공시설(의자 등)': ['다수 의자 대량 오염', '건식·습식 딥클리닝', '현장 확인 후 일정 안내'],
+  };
+  function summary() {
+    var who = [val('kids') && '아이', val('pets') && '반려동물'].filter(Boolean).join('·');
+    return {
+      service: val('service'), region: val('region'), size: val('size'), who: who,
+      wishDate: val('wishDate'), contact: val('contact'),
+    };
+  }
+  function lines(s) {
+    return [
+      '[청년부부홈케어 견적 문의]',
+      '서비스: ' + s.service,
+      '지역: ' + s.region,
+      '평수·품목: ' + (s.size || '상담 때 말씀드릴게요'),
+      '아이·반려동물: ' + (s.who || '없음'),
+      s.wishDate ? '희망일: ' + s.wishDate : '',
+      s.contact ? '연락처: ' + s.contact : '',
+      '사진 첨부해서 보내 드릴게요.',
+    ].filter(Boolean);
+  }
+  function render() {
+    var s = summary();
+    var care = (CARE[s.service] || []).slice();
+    if (s.who) care.push('친환경 세제·고온 스팀 위주로 진행(' + s.who + ' 안심)');
+    if (val('pets')) care.push('반려동물 냄새·오줌 얼룩 부위 미리 알려 주세요');
+    $('#dc-title').textContent = s.region + ' · ' + s.service;
+    $('#dc-meta').textContent = [s.size || '평수·품목 미입력', s.who ? s.who + ' 있음' : '', s.wishDate ? s.wishDate + ' 희망' : ''].filter(Boolean).join(' · ');
+    $('#dc-care').innerHTML = '';
+    care.forEach(function (c) { var li = document.createElement('li'); li.textContent = c; $('#dc-care').appendChild(li); });
+    var body = lines(s).join('\n');
+    // 문자 앱 열기(0원, 손님 폰에서 직접 보냄). iOS·안드로이드 모두 열리는 ?&body= 형식
+    $('#dc-sms').href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(body);
+    $('#dc-text').value = body;
+    card.hidden = false;
+    card.classList.remove('is-pop'); void card.offsetWidth; card.classList.add('is-pop');
+    // 상담 예약 폼에도 같은 선택을 넘김
+    $('#rv-summary').textContent = s.region + ' · ' + s.service + (s.size ? ' · ' + s.size : '');
+    $('#rv-date').value = $('#rv-date').value || s.wishDate;
+    if (s.contact && !$('#rv-phone').value) $('#rv-phone').value = s.contact;
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); render(); card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+
+  /* 문의 내용 복사 → 톡톡 열기 */
+  $('#dc-talk').addEventListener('click', function (e) {
+    e.preventDefault();
+    var text = $('#dc-text').value, done = function () { toast('문의 내용을 복사했어요. 톡톡 창에 붙여넣기 해 주세요.'); window.open(TALK, '_blank', 'noopener'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { $('#dc-text').select(); document.execCommand('copy'); done(); });
+    else { $('#dc-text').select(); document.execCommand('copy'); done(); }
+  });
+
+  /* 상담 예약 남기기 → 관리 화면 목록(상담중) */
+  var rv = $('#rv-form');
+  rv.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('#rv-msg'); msg.className = 'rv-msg';
+    var s = summary();
+    window.HC_STORE.add({
+      name: rv.elements.name.value, phone: rv.elements.phone.value, wishDate: rv.elements.wishDate.value,
+      service: s.service, region: s.region, size: s.size, kids: val('kids'), pets: val('pets'),
+      privacyConsent: rv.elements.privacy.checked, marketingConsent: rv.elements.marketing.checked,
+    }).then(function () {
+      rv.reset();
+      msg.textContent = '상담 예약이 접수됐어요. 확인 후 연락드릴게요.' + (window.HC_STORE_MODE === 'local' ? ' (시안 시연: 이 브라우저의 /admin 에서 확인할 수 있어요)' : '');
+      msg.classList.add('is-ok');
+    }, function (err) { msg.textContent = err.message; msg.classList.add('is-err'); });
+  });
+
+  var tEl;
+  function toast(t) {
+    var el = $('#toast'); el.textContent = t; el.classList.add('is-on');
+    clearTimeout(tEl); tEl = setTimeout(function () { el.classList.remove('is-on'); }, 3200);
+  }
+
+  /* 맨 아래 고정 띠의 문자 버튼: 기본 문의 문구 */
+  $$('[data-sms]').forEach(function (a) {
+    a.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent('[청년부부홈케어 견적 문의]\n서비스: \n지역: \n평수·품목: \n사진 첨부해서 보내 드릴게요.');
+  });
+})();

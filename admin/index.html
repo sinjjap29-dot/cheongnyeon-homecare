@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상담 관리 | 청년부부홈케어</title>
+<meta name="theme-color" content="#0D8993">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<section id="lock" class="lock">
+  <form id="lock-form" class="lock-box">
+    <span class="mark" aria-hidden="true">청</span>
+    <h1>사장님 상담 관리</h1>
+    <label for="pw">비밀번호</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button type="submit">들어가기</button>
+    <p id="lock-msg" class="lock-msg" role="alert"></p>
+    <p class="lock-note">시안 시연용 잠금이에요. 실제 운영 전에는 서버 로그인으로 바꿔야 합니다.</p>
+  </form>
+</section>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <div><b>상담 관리</b><small id="mode"></small></div>
+    <div class="top-btns"><button type="button" id="seed">샘플 넣기</button><button type="button" id="logout">잠그기</button></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="목록 고르기">
+    <button type="button" role="tab" data-tab="all" aria-selected="true">전체 <span data-count="all"></span></button>
+    <button type="button" role="tab" data-tab="remind" aria-selected="false">리마인드 대상 <span data-count="remind"></span></button>
+    <button type="button" role="tab" data-tab="done" aria-selected="false">재케어(시공 완료) <span data-count="done"></span></button>
+  </nav>
+  <p id="tab-help" class="help"></p>
+  <ul id="list" class="list"></ul>
+  <p id="empty" class="empty" hidden>표시할 상담 건이 없어요.</p>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/store.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>
