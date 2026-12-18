@@ -56,21 +56,40 @@
   /* 전·후 드래그 슬라이더: 손가락·마우스로 밀거나, 키보드 화살표(가려진 range 입력) */
   $$('.ba').forEach(function (ba) {
     var range = $('input[type=range]', ba);
-    var set = function (v) { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--pos', v + '%'); range.value = v; };
-    var fromX = function (x) { var r = ba.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
-    var drag = false;
-    ba.addEventListener('pointerdown', function (e) { drag = true; ba.setPointerCapture(e.pointerId); fromX(e.clientX); });
-    ba.addEventListener('pointermove', function (e) { if (drag) fromX(e.clientX); });
-    ba.addEventListener('pointerup', function () { drag = false; });
-    ba.addEventListener('pointercancel', function () { drag = false; });
-    range.addEventListener('input', function () { set(+range.value); });
-    set(50);
-    // 처음 화면에 들어올 때 한 번 살짝 밀어 보여 주기(손으로 밀 수 있다는 힌트)
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var o = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return; o.disconnect();
-        ba.classList.add('is-hint'); setTimeout(function () { ba.classList.remove('is-hint'); }, 1600);
-      }, { threshold: .5 }); o.observe(ba);
+    var set = function (v) { ba.style.setProperty('--pos', v + '%'); range.value = Math.round(v); };
+    var drag = false, pos = 50, auto = false, phase = 0, last = 0, idleUntil = 0, seen = false;
+    var AMP = 32, SPEED = (Math.PI * 2) / 6000; // 6초에 한 번 왕복
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var put = function (v) { pos = Math.max(0, Math.min(100, v)); set(pos); };
+    var hold = function () { idleUntil = performance.now() + 3000; }; // 손을 떼고 3초 뒤 다시 자동
+    var fromX = function (x) { var r = ba.getBoundingClientRect(); put(((x - r.left) / r.width) * 100); };
+    ba.addEventListener('pointerdown', function (e) { drag = true; hold(); ba.setPointerCapture(e.pointerId); fromX(e.clientX); });
+    ba.addEventListener('pointermove', function (e) { if (drag) { hold(); fromX(e.clientX); } });
+    ba.addEventListener('pointerup', function () { drag = false; hold(); });
+    ba.addEventListener('pointercancel', function () { drag = false; hold(); });
+    range.addEventListener('input', function () { hold(); put(+range.value); });
+    range.addEventListener('focus', hold);
+    put(50);
+    // 자동으로 천천히 왔다 갔다. 직접 움직이면 멈추고, 3초 동안 안 만지면 그 자리에서 다시 자동
+    function tick(t) {
+      if (!auto) return;
+      var dt = last ? Math.min(t - last, 64) : 16; last = t;
+      if (!drag && t > idleUntil) {
+        if (Math.abs(pos - 50) > AMP) { // 끝까지 밀어 둔 경우: 천천히 안쪽으로 돌아오기
+          put(pos + (pos > 50 ? -1 : 1) * dt * 0.04); idleUntil = 1;
+        } else {
+          if (idleUntil) { phase = Math.asin((pos - 50) / AMP); idleUntil = 0; } // 멈췄던 자리에서 이어가기
+          phase += dt * SPEED; put(50 + AMP * Math.sin(phase));
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    function start() { if (auto || reduce) return; auto = true; last = 0; requestAnimationFrame(tick); }
+    function stop() { auto = false; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (!seen) { seen = true; idleUntil = performance.now() + 600; } start(); } else stop();
+      }, { threshold: .35 }).observe(ba);
     }
   });
 
